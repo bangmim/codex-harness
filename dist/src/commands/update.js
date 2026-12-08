@@ -26,14 +26,16 @@ export async function runUpdate(opts) {
                 skipped++;
         }
     }
-    opts.log(`\n✅ 업데이트 완료`);
-    opts.log(`  변경된 파일: ${changed}개`);
+    opts.log(`\n${opts.dryRun ? "✅ 업데이트 시뮬레이션 완료" : "✅ 업데이트 완료"}`);
+    opts.log(`  ${opts.dryRun ? "변경 예정 파일" : "변경된 파일"}: ${changed}개`);
     opts.log(`  skip: ${skipped}개`);
-    if (changed > 0) {
+    if (!opts.dryRun && changed > 0) {
         opts.log(`💾 백업: ${backupDir}`);
         opts.log(`💡 오래된 백업은 수동 삭제 가능: rm -rf .backup/<old-timestamp>/`);
     }
     opts.log(`  사용자 파일(PLAN.md, ch:user 영역)은 손대지 않았습니다.`);
+    if (opts.dryRun)
+        opts.log(`  실제 파일 변경과 백업은 수행하지 않았습니다.`);
 }
 async function updateOne(srcAbs, dstAbs, entry, backupDir, opts) {
     const exists = await fileExists(dstAbs);
