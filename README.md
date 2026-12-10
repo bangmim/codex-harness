@@ -59,8 +59,8 @@ pnpm dlx github:bangmim/codex-harness init
 | `commands/blog.md`, `commands/블로그.md` | 세션 작업물을 티스토리 블로그 포스트로 변환해달라고 요청하는 슬래시 커맨드. |
 | `skills/writing-tistory-blog/SKILL.md` | 범용 티스토리 블로그 작성 가이드(톤·구조·발행 흐름). 블로그 URL·카테고리·톤 예시 같은 **개인 설정은 같은 폴더의 `config.md`에서 읽어옴**. |
 | `skills/writing-tistory-blog/config.example.md` | 개인 설정 템플릿. 설치 후 `config.md`로 복사해 본인 블로그 정보를 채워야 스킬이 동작한다. |
-| `AGENTS.md` | 모든 Codex 세션에 적용할 공통 작업 프로토콜. 보안·UI/UX·QA 3인 검토와 `$cnp --mr` 경계를 포함한다. |
-| `skills/multi-agent-review/SKILL.md` | 병렬 시니어 검토·상호 피드백·완료 게이트를 정의한다. |
+| `AGENTS.md` | 모든 Codex 세션에 적용할 공통 작업 프로토콜. 작업 유형별 시니어 역할 배정, 앱/웹 개발의 보안·UI/UX·QA 필수 검토, 병합 후 정리, `$cnp --mr` 경계를 포함한다. |
+| `skills/multi-agent-review/SKILL.md` | 작업에 맞는 최소 3개 독립 시니어 역할, 앱/웹 필수 역할, 상호 피드백·완료 게이트를 정의한다. |
 
 #### 블로그 작성 기본 스타일
 
