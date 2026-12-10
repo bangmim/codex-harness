@@ -13,6 +13,7 @@
 - [설치](#설치)
 - [설치되는 것들](#설치되는-것들)
 - [사용](#사용)
+- [`doctor` — 설치 상태 점검](#doctor--설치-상태-점검)
 - [`ch:user` — 안전하게 커스터마이즈](#chuser--안전하게-커스터마이즈)
 - [업데이트](#업데이트)
 - [Fork 가이드](#fork-가이드)
@@ -58,6 +59,8 @@ pnpm dlx github:bangmim/codex-harness init
 | `commands/blog.md`, `commands/블로그.md` | 세션 작업물을 티스토리 블로그 포스트로 변환해달라고 요청하는 슬래시 커맨드. |
 | `skills/writing-tistory-blog/SKILL.md` | 범용 티스토리 블로그 작성 가이드(톤·구조·발행 흐름). 블로그 URL·카테고리·톤 예시 같은 **개인 설정은 같은 폴더의 `config.md`에서 읽어옴**. |
 | `skills/writing-tistory-blog/config.example.md` | 개인 설정 템플릿. 설치 후 `config.md`로 복사해 본인 블로그 정보를 채워야 스킬이 동작한다. |
+| `AGENTS.md` | 모든 Codex 세션에 적용할 공통 작업 프로토콜. 보안·UI/UX·QA 3인 검토와 `$cnp --mr` 경계를 포함한다. |
+| `skills/multi-agent-review/SKILL.md` | 병렬 시니어 검토·상호 피드백·완료 게이트를 정의한다. |
 
 #### 블로그 작성 기본 스타일
 
@@ -105,6 +108,16 @@ Codex 세션에서는 평소처럼 작업하면 됩니다. 첫 작업 전에는 
 ```
 PLAN.md 같이 쓰자. 이 프로젝트는 … (목표 설명)
 ```
+
+### `doctor` — 설치 상태 점검
+
+새 컴퓨터나 새 프로젝트에서 설치가 실제로 적용됐는지 확인합니다.
+
+```bash
+pnpm dlx github:bangmim/codex-harness doctor
+```
+
+전역 AGENTS, 병렬 검토 skill, 프로젝트 `AGENTS.md`와 `PLAN.md`, 필수 역할 규칙을 확인합니다. 하나라도 없으면 실패로 종료합니다.
 
 Codex가 PLAN.md를 함께 채우고, 작업 브랜치를 만들고, 작업을 진행합니다. 커밋이 필요한 시점에 `$cnp` 또는 `$cnp --mr`을 입력하면 커밋·푸시·PR 생성까지 자동으로 진행하고, `--mr`은 병합 가능 여부까지 알려 줍니다. 병합은 직접 합니다.
 

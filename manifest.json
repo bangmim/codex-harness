@@ -1,5 +1,8 @@
 {
   "user": [
+    { "source": "templates/user/AGENTS.md",
+      "target": "~/.codex/AGENTS.md",
+      "mode": "markers" },
     { "source": "templates/user/commands/blog.md",
       "target": "~/.agents/commands/blog.md",
       "mode": "whole" },
@@ -8,6 +11,10 @@
       "mode": "whole" },
     { "source": "templates/user/skills/writing-tistory-blog",
       "target": "~/.agents/skills/writing-tistory-blog",
+      "mode": "whole",
+      "recursive": true },
+    { "source": "templates/user/skills/multi-agent-review",
+      "target": "~/.codex/skills/multi-agent-review",
       "mode": "whole",
       "recursive": true }
   ],
