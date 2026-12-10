@@ -2,7 +2,8 @@ import path from "node:path";
 import os from "node:os";
 import { readdir, stat, mkdir, copyFile } from "node:fs/promises";
 import type { Manifest, ManifestEntry } from "../utils/manifest.js";
-import { fileExists, backupFile, timestampString } from "../utils/copy.js";
+import { fileExists, backupFile, timestampString, readFileUtf8, writeFileUtf8 } from "../utils/copy.js";
+import { detectMarkers, extractManagedSection, replaceManagedSection } from "../utils/markers.js";
 
 export type InstallReport = {
   skipped: string[];
@@ -49,6 +50,26 @@ async function installOne(
       await copyFile(srcAbs, dstAbs);
     }
     report.installed.push(dstAbs);
+    return;
+  }
+  if (exists && _entry.mode === "markers") {
+    const source = await readFileUtf8(srcAbs);
+    const current = await readFileUtf8(dstAbs);
+    const state = detectMarkers(current);
+    const sourceBody = extractManagedSection(source);
+    if (!sourceBody) throw new Error(`하네스 템플릿에 managed 마커가 없습니다: ${srcAbs}`);
+    const updated = state === "both" || state === "managed-only"
+      ? replaceManagedSection(current, sourceBody)
+      : `${current.trimEnd()}\n\n${source.trim()}\n`;
+    if (updated === current) {
+      report.skipped.push(dstAbs);
+      return;
+    }
+    if (!opts.dryRun) {
+      await backupFile(dstAbs, backupDir);
+      await writeFileUtf8(dstAbs, updated);
+    }
+    report.overwritten.push(dstAbs);
     return;
   }
   if (!opts.force) {

@@ -6,6 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { runInit } from "../src/commands/init.js";
 import { runUpdate } from "../src/commands/update.js";
+import { runDoctor } from "../src/commands/doctor.js";
 
 const program = new Command();
 program
@@ -43,6 +44,13 @@ program
       prompt,
       log: console.log
     });
+  });
+
+program
+  .command("doctor")
+  .description("Verify global and project harness installation")
+  .action(async () => {
+    await runDoctor(process.cwd(), console.log);
   });
 
 program.parseAsync(process.argv).catch((err) => {
